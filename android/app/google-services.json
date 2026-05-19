@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "926646500609",
+    "project_id": "honeydo-8ddd6",
+    "storage_bucket": "honeydo-8ddd6.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:926646500609:android:9fff976edede40d64d2f00",
+        "android_client_info": {
+          "package_name": "com.example.honeydo"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBRsjOFBQizs79NI5xJ44m-xuykaki58lM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
