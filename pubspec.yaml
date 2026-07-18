@@ -40,6 +40,17 @@ dependencies:
   firebase_core: ^2.30.0
   firebase_auth: ^4.17.0
   cloud_firestore: ^4.15.0
+  google_fonts: ^6.2.1
+  http: ^1.2.0
+  flutter_dotenv: ^5.1.0
+  url_launcher: ^6.2.5
+  flutter_local_notifications: ^17.2.3
+  path_provider: ^2.1.2
+  share_plus: ^7.2.2
+  pdf: ^3.10.8
+  flutter_secure_storage: ^9.2.2
+  crypto: ^3.0.3
+  csv: ^6.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -61,6 +72,11 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+
+  # The .env file holds the (git-ignored) Groq API key, loaded at runtime by
+  # flutter_dotenv. It must be registered as an asset to be bundled.
+  assets:
+    - .env
 
   # To add assets to your application, add an assets section, like this:
   # assets:

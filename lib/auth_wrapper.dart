@@ -3,6 +3,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 
 import 'screens/login_screen.dart';
 import 'screens/home_screen.dart';
+import 'theme/app_theme.dart';
 
 class AuthWrapper extends StatelessWidget {
   const AuthWrapper({super.key});
@@ -13,17 +14,54 @@ class AuthWrapper extends StatelessWidget {
       stream: FirebaseAuth.instance.authStateChanges(),
       builder: (context, snapshot) {
         if (snapshot.connectionState == ConnectionState.waiting) {
-          return Scaffold(
-            body: Center(child: CircularProgressIndicator()),
-          );
+          return const _SplashLoader();
         }
 
         if (snapshot.hasData) {
-          return HomeScreen(); // logged in
+          return const HomeScreen(); // logged in
         } else {
-          return LoginScreen(); // not logged in
+          return const LoginScreen(); // not logged in
         }
       },
+    );
+  }
+}
+
+/// Branded loading screen shown while auth state resolves.
+class _SplashLoader extends StatelessWidget {
+  const _SplashLoader();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 64,
+              height: 64,
+              decoration: BoxDecoration(
+                gradient: AppGradients.honeyGlow,
+                borderRadius: BorderRadius.circular(18),
+                boxShadow: AppShadows.glow(AppColors.honey, opacity: 0.4),
+              ),
+              child: const Icon(Icons.hive_rounded,
+                  color: AppColors.textOnHoney, size: 34),
+            ),
+            const SizedBox(height: AppSpacing.xl),
+            const SizedBox(
+              width: 22,
+              height: 22,
+              child: CircularProgressIndicator(
+                strokeWidth: 2.4,
+                valueColor: AlwaysStoppedAnimation(AppColors.honey),
+              ),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

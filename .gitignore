@@ -1,3 +1,8 @@
+# Environment secrets — never commit the real key.
+# (.env.example is intentionally tracked as a template.)
+.env
+!.env.example
+
 # Miscellaneous
 *.class
 *.log
